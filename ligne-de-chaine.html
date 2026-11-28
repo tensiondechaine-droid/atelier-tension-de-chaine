@@ -515,6 +515,7 @@ html.lab-on .tdc-at-lock{display:none}
 @media (min-width:1025px){.tdc{max-width:min(1240px,calc(100vw - 172px))!important}}
 /* ---------- Labo secret (easter egg) ---------- */
 .tdc-sec{display:none}
+.tdc-lab-close,.tdc-lab-hint,.tdc-labx{display:none!important}
 html.lab-on .tdc-sec,.tdc-sec.on{display:block}
 .tdc-sub-panel .tdc-sec{margin-top:6px;padding-top:6px;border-top:2px dashed rgba(255,255,255,.25)}
 .tdc-peace{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -1048,7 +1049,7 @@ function open(){M.hidden=false;document.documentElement.classList.add('tdc-bmod-
 function close(){M.hidden=true;document.documentElement.classList.remove('tdc-bmod-on')}
 document.addEventListener('click',function(e){if(e.target.closest('.tdc-bapp-open')){e.preventDefault();open();return}if(M.hidden)return;if(e.target.closest('.tdc-bmod-x')){close();return}if(e.target===M){close();return}var b=e.target.closest('.tdc-bmod-os button');if(b){os(b.getAttribute('data-os'))}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!M.hidden)close()}});})();</script>
-  <div class="tdc-beta" role="note"><b><i class="fl">🧪 <span class="fr">Labo</span><span class="en" lang="en">Lab</span><span class="zh" lang="zh-Hans">实验室</span></i><i class="cam" aria-hidden="true"></i><i class="lb"><span class="fr">bêta</span><span class="en" lang="en">beta</span><span class="zh" lang="zh-Hans">测试版</span></i></b><span class="tx"><span class="fr">Outil de chimiste fou : les données sont encore en cours de vérification. À prendre avec des pincettes.</span><span class="en" lang="en">Mad scientist tool: the data is still being checked. Take it with a pinch of salt.</span><span class="zh" lang="zh-Hans">疯狂化学家工具：数据仍在核实中，仅供参考。</span></span><button type="button" class="tdc-lab-close"><span class="fr">🔒 Refermer le labo</span><span class="en" lang="en">🔒 Close the lab</span><span class="zh" lang="zh-Hans">🔒 关闭实验室</span></button></div>
+  <div class="tdc-beta" role="note"><b><i class="fl">🧪 <span class="fr">Labo</span><span class="en" lang="en">Lab</span><span class="zh" lang="zh-Hans">实验室</span></i><i class="cam" aria-hidden="true"></i><i class="lb"><span class="fr">bêta</span><span class="en" lang="en">beta</span><span class="zh" lang="zh-Hans">测试版</span></i></b><span class="tx"><span class="fr">Outil de chimiste fou : les données sont encore en cours de vérification. À prendre avec des pincettes.</span><span class="en" lang="en">Mad scientist tool: the data is still being checked. Take it with a pinch of salt.</span><span class="zh" lang="zh-Hans">疯狂化学家工具：数据仍在核实中，仅供参考。</span></span></div>
   <section class="tdc-hero tdc-page-hero tdc-solo">
     <div>
       <span class="fr tdc-kicker">L’atelier de Tension de chaine</span><span class="en tdc-kicker" lang="en">The Tension de chaine workshop</span><span class="zh tdc-kicker" lang="zh-Hans">Tension de chaine 工作室</span>
