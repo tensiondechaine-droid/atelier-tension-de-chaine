@@ -980,6 +980,9 @@ html.tdc-bmod-on{overflow:hidden}
 .tp-warn p{margin:0!important;background:#fff3cc;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px}
 .tp-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;border:3px solid var(--ink);border-radius:var(--r-l);padding:22px;background:#fff;box-shadow:10px 10px 0 var(--ink)}
 .tp-wide{grid-column:span 2}
+.tp-yo-ar,.tp-yo-av{display:none}#tdc-tp.yo .tp-yo-ar{display:block}#tdc-tp.yo .tp-yo-av{display:inline}
+.tdc-fl em{font-style:normal;color:var(--rose)}
+.tp-yo-sw .tdc-switch{border-top:0;padding-top:0}
 .tp-row{display:flex;gap:12px;align-items:center}
 .tp-row .tdc-num{flex:1;min-width:0}
 .tp-f .tdc-num{height:54px}
@@ -1040,14 +1043,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!M.hidde
 <circle cx="110" cy="112" r="10" fill="#fff" stroke="#ff4f9a" stroke-width="4"/></svg>
 <div class="tp-gv"><b id="tp-r-b">–</b><small>bar</small></div><div class="tp-gp" id="tp-r-p">– psi</div><div class="tp-gl" id="tp-r-l"><span class="fr">Arrière</span><span class="en" lang="en">Rear</span><span class="zh" lang="zh-Hans">后轮</span></div></div></div>
   <div class="tp-warn" id="tp-w"></div>
+  <div class="sy" id="sy" hidden>
+  <div class="sy-h"><b>📡 <span class="fr">Connecte ton capteur de pression</span><span class="en" lang="en">Connect your pressure sensor</span><span class="zh" lang="zh-Hans">连接你的胎压传感器</span></b></div>
+  <div class="sy-row" id="sy-f" data-st="idle"><span class="sy-lab"><span class="fr">Avant</span><span class="en" lang="en">Front</span><span class="zh" lang="zh-Hans">前轮</span></span><span class="sy-val" id="sy-f-v">–</span><span class="sy-dt" id="sy-f-d"></span><button type="button" class="sy-btn" data-sy="f"><i class="sy-a"><span class="fr">Associer</span><span class="en" lang="en">Pair</span><span class="zh" lang="zh-Hans">配对</span></i><i class="sy-c"><span class="fr">Changer</span><span class="en" lang="en">Change</span><span class="zh" lang="zh-Hans">更换</span></i></button></div>
+  <div class="sy-row" id="sy-r" data-st="idle"><span class="sy-lab"><span class="fr">Arrière</span><span class="en" lang="en">Rear</span><span class="zh" lang="zh-Hans">后轮</span></span><span class="sy-val" id="sy-r-v">–</span><span class="sy-dt" id="sy-r-d"></span><button type="button" class="sy-btn" data-sy="r"><i class="sy-a"><span class="fr">Associer</span><span class="en" lang="en">Pair</span><span class="zh" lang="zh-Hans">配对</span></i><i class="sy-c"><span class="fr">Changer</span><span class="en" lang="en">Change</span><span class="zh" lang="zh-Hans">更换</span></i></button></div>
+  <p class="sy-msg" id="sy-m"></p>
+  <p class="sy-compat"><span class="fr">Compatibilité actuelle : Tubolito SYNCD</span><span class="en" lang="en">Currently compatible: Tubolito SYNCD</span><span class="zh" lang="zh-Hans">目前兼容：Tubolito SYNCD</span></p>
+  <p class="sy-raw" id="sy-raw"></p>
+</div>
 </div>
   </section>
   <section id="tdc-tp" style="padding-top:0">
     <div class="tp-form">
       <div class="tp-f tp-wide"><label class="tdc-fl" for="tp-m">⚖️ <span class="fr">Poids total : toi + vélo + sacoches</span><span class="en" lang="en">Total weight: you + bike + bags</span><span class="zh" lang="zh-Hans">总重量：人 + 车 + 包</span></label>
         <div class="tp-row"><div class="tdc-num"><button type="button" data-t="tp-m" data-d="-1" aria-label="−">−</button><input id="tp-m" type="number" inputmode="decimal" min="30" max="200" step="1" value="85"><button type="button" data-t="tp-m" data-d="1" aria-label="+">+</button></div><div class="tdc-cats tp-u"><button type="button" class="tdc-cat on" data-u="kg">kg</button><button type="button" class="tdc-cat" data-u="lb">lb</button></div></div></div>
-      <div class="tp-f"><label class="tdc-fl" for="tp-b">📏 <span class="fr">Largeur mesurée du pneu</span><span class="en" lang="en">Measured tyre width</span><span class="zh" lang="zh-Hans">实测胎宽</span> <small>mm</small></label><div class="tdc-num"><button type="button" data-t="tp-b" data-d="-1" aria-label="−">−</button><input id="tp-b" type="number" inputmode="decimal" min="18" max="75" step="1" value="28"><button type="button" data-t="tp-b" data-d="1" aria-label="+">+</button></div><small class="tp-hint"><span class="fr">Au pied à coulisse, pneu monté et gonflé : souvent 1 à 3 mm de plus que l’inscription.</span><span class="en" lang="en">With calipers, tyre mounted and inflated: often 1–3 mm wider than printed.</span><span class="zh" lang="zh-Hans">装胎充气后用卡尺量：通常比标称宽 1–3 毫米。</span></small></div>
-      <div class="tp-f"><label class="tdc-fl" for="tp-w">🛞 <span class="fr">Roue</span><span class="en" lang="en">Wheel</span><span class="zh" lang="zh-Hans">车轮</span></label><select class="tdc-sel" id="tp-wh"></select></div>
+      <div class="tp-f tp-wide tp-yo-sw"><label class="tdc-switch"><span>🤓 <span class="fr">Mode Yoan</span><span class="en" lang="en">Yoan mode</span><span class="zh" lang="zh-Hans">Yoan 模式</span><small><span class="fr">Roue et pneu différents à l’avant et à l’arrière : CLM plongeant, tracklo mulet…</span><span class="en" lang="en">Different wheel and tyre front and rear: sloping TT bike, mullet tracklocross…</span><span class="zh" lang="zh-Hans">前后轮径和胎宽不同：前低后高计时车、混合轮径 tracklocross…</span></small></span><input type="checkbox" id="tp-yo"></label></div>
+      <div class="tp-f"><label class="tdc-fl" for="tp-b">📏 <span class="fr">Largeur mesurée du pneu</span><span class="en" lang="en">Measured tyre width</span><span class="zh" lang="zh-Hans">实测胎宽</span><em class="tp-yo-av"> · <span class="fr">avant</span><span class="en" lang="en">front</span><span class="zh" lang="zh-Hans">前</span></em> <small>mm</small></label><div class="tdc-num"><button type="button" data-t="tp-b" data-d="-1" aria-label="−">−</button><input id="tp-b" type="number" inputmode="decimal" min="18" max="75" step="1" value="28"><button type="button" data-t="tp-b" data-d="1" aria-label="+">+</button></div><small class="tp-hint"><span class="fr">Au pied à coulisse, pneu monté et gonflé : souvent 1 à 3 mm de plus que l’inscription.</span><span class="en" lang="en">With calipers, tyre mounted and inflated: often 1–3 mm wider than printed.</span><span class="zh" lang="zh-Hans">装胎充气后用卡尺量：通常比标称宽 1–3 毫米。</span></small></div>
+      <div class="tp-f"><label class="tdc-fl" for="tp-wh">🛞 <span class="fr">Roue</span><span class="en" lang="en">Wheel</span><span class="zh" lang="zh-Hans">车轮</span><em class="tp-yo-av"> · <span class="fr">avant</span><span class="en" lang="en">front</span><span class="zh" lang="zh-Hans">前</span></em></label><select class="tdc-sel" id="tp-wh"></select></div>
+      <div class="tp-f tp-yo-ar"><label class="tdc-fl" for="tp-b2">📏 <span class="fr">Largeur mesurée du pneu</span><span class="en" lang="en">Measured tyre width</span><span class="zh" lang="zh-Hans">实测胎宽</span><em> · <span class="fr">arrière</span><span class="en" lang="en">rear</span><span class="zh" lang="zh-Hans">后</span></em> <small>mm</small></label><div class="tdc-num"><button type="button" data-t="tp-b2" data-d="-1" aria-label="−">−</button><input id="tp-b2" type="number" inputmode="decimal" min="18" max="75" step="1" value="28"><button type="button" data-t="tp-b2" data-d="1" aria-label="+">+</button></div></div>
+      <div class="tp-f tp-yo-ar"><label class="tdc-fl" for="tp-wh2">🛞 <span class="fr">Roue</span><span class="en" lang="en">Wheel</span><span class="zh" lang="zh-Hans">车轮</span><em> · <span class="fr">arrière</span><span class="en" lang="en">rear</span><span class="zh" lang="zh-Hans">后</span></em></label><select class="tdc-sel" id="tp-wh2"></select></div>
       <div class="tp-f tp-wide"><label class="tdc-fl" for="tp-s">🛣️ <span class="fr">Surface</span><span class="en" lang="en">Surface</span><span class="zh" lang="zh-Hans">路面</span></label><select class="tdc-sel" id="tp-s"></select></div>
       <div class="tp-f"><label class="tdc-fl" for="tp-c">🧵 <span class="fr">Pneu et montage</span><span class="en" lang="en">Tyre and setup</span><span class="zh" lang="zh-Hans">轮胎与安装</span></label><select class="tdc-sel" id="tp-c"></select></div>
       <div class="tp-f"><label class="tdc-fl" for="tp-p">💨 <span class="fr">Allure</span><span class="en" lang="en">Pace</span><span class="zh" lang="zh-Hans">速度</span></label><select class="tdc-sel" id="tp-p"></select></div>
@@ -1098,7 +1112,7 @@ function fmt(x,d){var s=x.toFixed(d);return lang()===0?s.replace('.',','):s}
 function opts(id,list,def,lab){var s=q(id),cur=s.value||def,h='';list.forEach(function(x){h+='<option value="'+x[0]+'">'+lab(x)+'</option>'});s.innerHTML=h;s.value=cur}
 function fill(){var l=lang();
  opts('tp-s',D.s,'new',function(x){return x[2+l]});opts('tp-c',D.c,'perf',function(x){return x[2+l]});opts('tp-p',D.p,'club',function(x){return x[2+l]});
- opts('tp-us',D.u,'road',function(x){return x[2+l]+' · '+x[1]+'/'+(100-x[1])});opts('tp-wh',D.w,'700',function(x){return x[2]})}
+ opts('tp-us',D.u,'road',function(x){return x[2+l]+' · '+x[1]+'/'+(100-x[1])});opts('tp-wh',D.w,'700',function(x){return x[2]});opts('tp-wh2',D.w,'700',function(x){return x[2]})}
 function arc(cx,cy,r,a0,a1){var p0=[cx+r*Math.cos(a0),cy+r*Math.sin(a0)],p1=[cx+r*Math.cos(a1),cy+r*Math.sin(a1)],lg=(a1-a0)>Math.PI?1:0;return 'M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+r+' '+r+' 0 '+lg+' 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)}
 function show(side,bar){var v=Math.max(0,Math.min(8,bar)),deg=-120+v/8*240;
  q('tp-'+side+'-n').style.transform='rotate('+deg+'deg)';
@@ -1109,15 +1123,16 @@ function update(){
  var B=num('tp-b'),w=by(D.w,q('tp-wh').value),s=by(D.s,q('tp-s').value),c=by(D.c,q('tp-c').value),p=by(D.p,q('tp-p').value),u=by(D.u,q('tp-us').value);
  var warn=[];
  if(m<30){m=30}if(B<18){B=18}
- var Rr=w[1]/2+B,k=D.m.K/(Math.pow(B,D.m.e)*Math.sqrt(Rr))*s[1]*c[1]*p[1];
- var f=k*Math.pow(m*u[1]/100,D.m.a),r=k*Math.pow(m*(100-u[1])/100,D.m.a);
- if(rim==='hookless'){if(r>5){warn.push(L3('Jante hookless : plafond à 5 bar (72 psi). Le calcul demandait plus, on bloque à 5. Un pneu plus large serait plus adapté.','Hookless rim: capped at 5 bar (72 psi). The maths asked for more, so it’s capped at 5. A wider tyre would suit better.','无勾轮圈：上限 5 bar（72 psi）。计算值更高，已锁定为 5。建议换更宽的胎。'))}f=Math.min(f,5);r=Math.min(r,5)}
- if(r>8.3){warn.push(L3('Au-delà de 8 bar : vérifie que ton pneu et ta jante l’acceptent.','Above 8 bar: check your tyre and rim can take it.','超过 8 bar：请确认轮胎和轮圈能承受。'))}
+ var yo=q('tp-yo').checked,B2=yo?num('tp-b2'):B,w2=yo?by(D.w,q('tp-wh2').value):w;if(B2<18){B2=18}R.classList.toggle('yo',yo);
+ function kk(b,wh){return D.m.K/(Math.pow(b,D.m.e)*Math.sqrt(wh[1]/2+b))*s[1]*c[1]*p[1]}
+ var f=kk(B,w)*Math.pow(m*u[1]/100,D.m.a),r=kk(B2,w2)*Math.pow(m*(100-u[1])/100,D.m.a);
+ if(rim==='hookless'){if(Math.max(f,r)>5){warn.push(L3('Jante hookless : plafond à 5 bar (72 psi). Le calcul demandait plus, on bloque à 5. Un pneu plus large serait plus adapté.','Hookless rim: capped at 5 bar (72 psi). The maths asked for more, so it’s capped at 5. A wider tyre would suit better.','无勾轮圈：上限 5 bar（72 psi）。计算值更高，已锁定为 5。建议换更宽的胎。'))}f=Math.min(f,5);r=Math.min(r,5)}
+ if(Math.max(f,r)>8.3){warn.push(L3('Au-delà de 8 bar : vérifie que ton pneu et ta jante l’acceptent.','Above 8 bar: check your tyre and rim can take it.','超过 8 bar：请确认轮胎和轮圈能承受。'))}
  if(c[0]==='butyl'){if(f<2){warn.push(L3('Avec une chambre butyle à si basse pression, gare aux pincements. Le tubeless serait plus serein.','With a butyl tube at such low pressure, watch out for pinch flats. Tubeless would be safer.','丁基内胎在如此低压下易蛇咬，建议换真空胎。'))}}
- if(B<26){if(s[0].charAt(0)==='g'){warn.push(L3('Du gravel en moins de 26 mm ? Respect. Mais un pneu plus large serait plus confortable et plus rapide.','Gravel on less than 26 mm? Respect. But a wider tyre would be comfier and faster.','不到 26 毫米跑砂石？佩服。但更宽的胎更舒适也更快。'))}}
- if(B>45){if(s[0]==='wood'||s[0]==='conc'||s[0]==='new'){warn.push(L3('Pneu très large sur surface lisse : la pression calculée est basse, c’est normal.','Very wide tyre on a smooth surface: the pressure comes out low, that’s normal.','光滑路面上用很宽的胎：算出的胎压偏低属正常。'))}}
- show('f',f);show('r',r);
- q('tp-sum').textContent=Math.round(unit==='lb'?m/0.453592:m)+' '+unit+' · '+Math.round(B)+' mm · '+w[2];
+ if(Math.min(B,B2)<26){if(s[0].charAt(0)==='g'){warn.push(L3('Du gravel en moins de 26 mm ? Respect. Mais un pneu plus large serait plus confortable et plus rapide.','Gravel on less than 26 mm? Respect. But a wider tyre would be comfier and faster.','不到 26 毫米跑砂石？佩服。但更宽的胎更舒适也更快。'))}}
+ if(Math.max(B,B2)>45){if(s[0]==='wood'||s[0]==='conc'||s[0]==='new'){warn.push(L3('Pneu très large sur surface lisse : la pression calculée est basse, c’est normal.','Very wide tyre on a smooth surface: the pressure comes out low, that’s normal.','光滑路面上用很宽的胎：算出的胎压偏低属正常。'))}}
+ show('f',f);show('r',r);window.TDC_TP={f:f,r:r};document.dispatchEvent(new Event('tdc-tp'));
+ q('tp-sum').textContent=Math.round(unit==='lb'?m/0.453592:m)+' '+unit+' · '+(yo?Math.round(B)+'/'+Math.round(B2)+' mm · '+w[2]+' / '+w2[2]:Math.round(B)+' mm · '+w[2]);
  q('tp-w').innerHTML=warn.map(function(x){return '<p>'+x+'</p>'}).join('');
 }
 R.addEventListener('click',function(e){
@@ -1130,10 +1145,111 @@ window.addEventListener('hashchange',function(){fill();update()});
 fill();update();
 })();
 </script>
-
+<style>
+.sy{margin-top:14px;background:#0e1230;border:2px solid #fff;border-radius:16px;padding:12px;display:grid;gap:8px}
+.sy[hidden]{display:none}
+.sy-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sy-h b{font-weight:800;font-size:15px}
+.sy-h small{font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.sy-row{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"l v b" "d d d";align-items:center;gap:2px 10px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 10px}
+.sy-lab{grid-area:l;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.sy-val{grid-area:v;font:800 18px Inter,system-ui,sans-serif;text-align:right;white-space:nowrap}
+.sy-val small{font-size:12px;font-weight:700;opacity:.85;margin-left:4px}
+.sy-dt{grid-area:d;font-weight:700;font-size:13px}
+.sy-dt:empty{display:none}
+.sy-btn{all:unset;grid-area:b;cursor:pointer;background:#fff;color:#0e1230;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px}
+.sy-btn[hidden]{display:none}
+.sy-btn i{font-style:normal}.sy-c,.sy-row:not([data-st="idle"]) .sy-a{display:none}.sy-row:not([data-st="idle"]) .sy-c{display:inline}
+.sy-row[data-st="ok"]{background:#1f8a4c;border-color:#7dffb0}
+.sy-row[data-st="mid"]{background:#b86a00;border-color:#ffd27a}
+.sy-row[data-st="ko"]{background:#b3123c;border-color:#ff9ab4}
+.sy-row[data-st="wait"] .sy-val{opacity:.6;font-size:14px}
+.sy-row[data-st="old"]{opacity:.55}
+.sy-compat{margin:0!important;font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;opacity:.7}
+.sy-msg{margin:0!important;font-weight:700;font-size:13px;line-height:1.35}
+.sy-msg:empty,.sy-raw:empty{display:none}
+.sy-raw{margin:0!important;font:600 11px ui-monospace,Menlo,Consolas,monospace;opacity:.7;word-break:break-all}
+.tp-g[data-sy="ok"] .tp-gv b{color:#7dffb0}
+.tp-g[data-sy="mid"] .tp-gv b{color:#ffd27a}
+.tp-g[data-sy="ko"] .tp-gv b{color:#ff9ab4}
+</style><script>
+(function(){
+var DEBUG=false,SV='0000181a-0000-1000-8000-00805f9b34fb',K='tdc-syncd';
+var box=document.getElementById('sy');if(!box)return;
+function q(i){return document.getElementById(i)}
+function L3(fr,en,zh){return '<span class="fr">'+fr+'</span><span class="en" lang="en">'+en+'</span><span class="zh" lang="zh-Hans">'+zh+'</span>'}
+function fr(){var h=location.hash;return !(h==='#tdc-en'||h==='#tdc-zh')}
+function f1(x){var s=x.toFixed(1);return fr()?s.replace('.',','):s}
+function msg(h){q('sy-m').innerHTML=h||''}
+function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var cap=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+box.hidden=false;
+var bt=navigator.bluetooth,canWatch=!!(window.BluetoothDevice&&BluetoothDevice.prototype.watchAdvertisements);
+function off(h){msg(h);var b=box.querySelectorAll('.sy-btn');for(var i=0;i<b.length;i++)b[i].hidden=true}
+if(cap){off(L3('La lecture des capteurs marche dans la version web de l’atelier, sur Chrome Android : atelier.tensiondechaine.com','Sensor reading works in the web version of the workshop, in Chrome on Android: atelier.tensiondechaine.com','传感器读取需在 Android Chrome 中打开网页版工作室：atelier.tensiondechaine.com'));return}
+if(!bt){off(ios?L3('Pas encore possible sur iPhone : Safari ne parle pas Bluetooth. Il faut Chrome sur Android.','Not possible on iPhone yet: Safari doesn’t speak Bluetooth. You need Chrome on Android.','iPhone 暂不支持：Safari 不支持蓝牙。请用 Android 上的 Chrome。'):L3('Ton navigateur ne parle pas Bluetooth. Ouvre l’atelier dans Chrome sur Android.','Your browser doesn’t speak Bluetooth. Open the workshop in Chrome on Android.','你的浏览器不支持蓝牙。请在 Android 的 Chrome 中打开。'));return}
+if(!canWatch){msg(L3('Ton Chrome sait se connecter en Bluetooth mais pas encore écouter les capteurs. Pour l’activer : tape chrome://flags dans la barre d’adresse, cherche « Experimental Web Platform features », passe-le sur Enabled, puis relance Chrome.','Your Chrome can pair over Bluetooth but can’t listen to sensors yet. To enable it: type chrome://flags in the address bar, find “Experimental Web Platform features”, set it to Enabled, then restart Chrome.','你的 Chrome 能配对蓝牙，但还不能监听传感器。开启方法：地址栏输入 chrome://flags，找到“Experimental Web Platform features”，设为 Enabled，然后重启 Chrome。'))}
+var S={f:null,r:null};
+function parse(dv){var o={};for(var i=1;i+1<dv.byteLength;i+=2){var t=dv.getUint8(i);if(t===1)o.p=dv.getUint8(i+1)/10;else if(t===2)o.t=dv.getInt8(i+1)}return o}
+function hex(dv){var s='';for(var i=0;i<dv.byteLength;i++){s+=('0'+dv.getUint8(i).toString(16)).slice(-2)+' '}return s.trim()}
+function rec(side){var tp=window.TDC_TP;return tp?Math.round(tp[side]*10)/10:null}
+function paint(side){
+ var s=S[side],row=q('sy-'+side),g=q('tp-'+side+'-b');g=g?g.closest('.tp-g'):null;
+ if(!s){needle(side);row.setAttribute('data-st','idle');q('sy-'+side+'-v').textContent='–';q('sy-'+side+'-d').innerHTML='';if(g)g.removeAttribute('data-sy');return}
+ if(s.p==null){needle(side);row.setAttribute('data-st','wait');q('sy-'+side+'-v').innerHTML=L3('en attente du signal…','waiting for signal…','等待信号…');q('sy-'+side+'-d').innerHTML=s.n?('🔗 '+s.n):'';if(g)g.removeAttribute('data-sy');return}
+ var age=(Date.now()-s.at)/1000,c=rec(side),d=c==null?0:s.p-c,ad=Math.abs(d),st=ad<=0.101?'ok':(ad<=0.301?'mid':'ko');
+ if(age>30)st='old';
+ row.setAttribute('data-st',st);
+ q('sy-'+side+'-v').innerHTML=f1(s.p)+' bar'+(s.t!=null?' <small>'+String(s.t).replace('-','−')+' °C</small>':'');
+ var t='';
+ if(st==='old')t=L3('Plus de signal depuis '+Math.round(age)+' s : fais tourner la roue ou rapproche-toi.','No signal for '+Math.round(age)+' s: spin the wheel or get closer.',Math.round(age)+' 秒无信号：转动车轮或靠近一点。');
+ else if(c!=null){var cs=f1(c);
+  if(st==='ok')t=L3('Pile poil 👌 conseillé '+cs+' bar','Spot on 👌 advised '+cs+' bar','刚好 👌 建议 '+cs+' bar');
+  else if(d<0)t=L3('+'+f1(ad)+' bar à remettre (conseillé '+cs+')','+'+f1(ad)+' bar to add (advised '+cs+')','需加 '+f1(ad)+' bar（建议 '+cs+'）');
+  else t=L3('−'+f1(ad)+' bar à enlever (conseillé '+cs+')','−'+f1(ad)+' bar to let out (advised '+cs+')','需放 '+f1(ad)+' bar（建议 '+cs+'）')}
+ q('sy-'+side+'-d').innerHTML=t;
+ if(g){if(st==='old')g.removeAttribute('data-sy');else g.setAttribute('data-sy',st)}
+ needle(side,st,s.p);
+}
+var NC={ok:'#3dff8f',mid:'#ffc13d',ko:'#ff3d6e'};
+function needle(side,st,p){var n0=q('tp-'+side+'-n');if(!n0)return;var svg=n0.ownerSVGElement,id='sy-'+side+'-n',g=q(id);
+ if(!st||st==='old'||p==null){if(g)g.style.display='none';return}
+ if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id=id;g.setAttribute('style','transform-origin:110px 112px;transition:transform .6s cubic-bezier(.2,.9,.2,1)');
+  g.innerHTML='<path d="M108 112 L110 24 L112 112 Z" stroke="#0e1230" stroke-width="1.5"/><circle cx="110" cy="28" r="7" stroke="#0e1230" stroke-width="2.5"/><circle cx="110" cy="112" r="5"/>';svg.insertBefore(g,n0.nextSibling)}
+ var v=Math.max(0,Math.min(8,p)),c=NC[st];g.style.display='';g.style.transform='rotate('+(-120+v/8*240)+'deg)';g.querySelector('path').setAttribute('fill',c);var cs=g.querySelectorAll('circle');for(var i=0;i<cs.length;i++)cs[i].setAttribute('fill',c)}
+function paintAll(){paint('f');paint('r')}
+document.addEventListener('tdc-tp',paintAll);window.addEventListener('hashchange',paintAll);setInterval(paintAll,5000);
+var AC={};
+function listen(side,dev){
+ if(AC[side]){try{AC[side].abort()}catch(e){}}
+ S[side]={n:dev.name,p:null,t:null,at:0,id:dev.id};paint(side);
+ var o=load();o[side]={id:dev.id,n:dev.name};save(o);
+ dev.addEventListener('advertisementreceived',function(e){
+  var dv=e.serviceData&&e.serviceData.get(SV);
+  if(DEBUG){var r=[];if(e.serviceData)e.serviceData.forEach(function(v,k){r.push('svc '+k.slice(4,8)+': '+hex(v))});if(e.manufacturerData)e.manufacturerData.forEach(function(v,k){r.push('mfr '+k+': '+hex(v))});q('sy-raw').textContent=(dev.name||'?')+' · '+(r.join(' | ')||'(vide)')+' · rssi '+e.rssi}
+  if(!dv)return;var v=parse(dv);if(v.p==null)return;
+  S[side].p=v.p;S[side].t=v.t;S[side].at=Date.now();paint(side)});
+ if(!canWatch)return;
+ var ac=window.AbortController?new AbortController():null;AC[side]=ac;
+ dev.watchAdvertisements(ac?{signal:ac.signal}:undefined).then(function(){msg('')}).catch(function(err){msg(L3('Écoute impossible : ','Can’t listen: ','无法监听：')+(err&&err.message||err))});
+ setTimeout(function(){if(S[side]&&S[side].p==null&&S[side].id===dev.id)msg(L3('Toujours rien ? Fais tourner la roue pour réveiller le capteur, et rapproche le téléphone.','Still nothing? Spin the wheel to wake the sensor and bring the phone closer.','还是没有？转动车轮唤醒传感器，并把手机靠近。'))},15000);
+}
+box.addEventListener('click',function(e){
+ var b=e.target.closest('[data-sy]');if(!b)return;var side=b.getAttribute('data-sy');
+ bt.requestDevice({filters:[{namePrefix:'SYNCD'}],optionalServices:[SV]}).then(function(dev){
+  var other=side==='f'?'r':'f';if(S[other]&&S[other].id===dev.id){if(AC[other]){try{AC[other].abort()}catch(e){}}S[other]=null;var o=load();delete o[other];save(o);paint(other)}
+  listen(side,dev)}).catch(function(err){if(err&&err.name==='NotFoundError')return;msg(L3('Bluetooth : ','Bluetooth: ','蓝牙：')+(err&&err.message||err))});
+});
+// capteurs déjà autorisés (si Chrome le permet)
+if(bt.getDevices){bt.getDevices().then(function(list){var o=load();['f','r'].forEach(function(side){if(!o[side])return;for(var i=0;i<list.length;i++){if(list[i].id===o[side].id){listen(side,list[i]);return}}})}).catch(function(){})}
+window.addEventListener('pagehide',function(){for(var k in AC){try{AC[k].abort()}catch(e){}}});
+})();
+</script>
 <div class="app-scrim" aria-hidden="true"></div>
 <nav class="app-bar" aria-label="Outils"><a data-app href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span class="fr">Accueil</span><span class="en" lang="en">Home</span><span class="zh" lang="zh-Hans">首页</span></a><div class="app-grp "><button type="button" class="app-gb" data-pop="gear" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="5"/><circle cx="8" cy="14" r="1.6"/><circle cx="17.5" cy="7.5" r="3.2"/><circle cx="17.5" cy="7.5" r="1"/><path d="M11.5 10.5l3.2-1.6"/></svg><span class="app-gl"><span class="fr">Braquet</span><span class="en" lang="en">Gears</span><span class="zh" lang="zh-Hans">传动</span><i>▴</i></span></button><div class="app-pop" id="app-pop-gear" role="menu"><a data-app href="ratio.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/></svg></span><span class="app-pt"><b><span class="fr">Calculateur de ratio fixie</span><span class="en" lang="en">Fixed-gear ratio calculator</span><span class="zh" lang="zh-Hans">死飞齿比计算器</span></b><small><span class="fr">Développement, vitesse, skid patches, combos équivalents.</span><span class="en" lang="en">Development, speed, skid patches, equivalent combos.</span><span class="zh" lang="zh-Hans">行程、速度、刹车点、等效组合。</span></small></span></a><a data-app href="comparateur.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></span><span class="app-pt"><b><span class="fr">Comparateur de transmissions</span><span class="en" lang="en">Drivetrain comparator</span><span class="zh" lang="zh-Hans">传动对比器</span></b><small><span class="fr">1x13 contre 2x12, SRAM contre Shimano, rapports en commun.</span><span class="en" lang="en">1x13 vs 2x12, SRAM vs Shimano, shared gears.</span><span class="zh" lang="zh-Hans">1x13 对 2x12，SRAM 对 Shimano，重叠齿比。</span></small></span></a></div></div><div class="app-grp  on"><button type="button" class="app-gb" data-pop="roues" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></svg><span class="app-gl"><span class="fr">Roues</span><span class="en" lang="en">Wheels</span><span class="zh" lang="zh-Hans">车轮</span><i>▴</i></span></button><div class="app-pop" id="app-pop-roues" role="menu"><a data-app href="pression.html" class="app-pi on"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-5"/><circle cx="12" cy="13" r="1.6"/></svg></span><span class="app-pt"><b><span class="fr">Pression des pneus</span><span class="en" lang="en">Tyre pressure</span><span class="zh" lang="zh-Hans">胎压</span></b><small><span class="fr">Ta pression avant et arrière selon ton poids, ton pneu, ta surface.</span><span class="en" lang="en">Front and rear pressure from your weight, tyre and surface.</span><span class="zh" lang="zh-Hans">根据体重、轮胎和路面算前后胎压。</span></small></span></a><a data-app href="rayons.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></svg></span><span class="app-pt"><b><span class="fr">Longueur de rayons</span><span class="en" lang="en">Spoke length</span><span class="zh" lang="zh-Hans">辐条长度</span></b><small><span class="fr">Moyeu, jante, laçage : la bonne longueur de rayons.</span><span class="en" lang="en">Hub, rim, lacing: the right spoke length.</span><span class="zh" lang="zh-Hans">花鼓、轮圈、编法：合适的辐条长度。</span></small></span></a><a data-app href="axes.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2.5 12h19M4 9v6M20 9v6M12 5v1.5M12 17.5V19"/></svg></span><span class="app-pt"><b><span class="fr">Axes de roue</span><span class="en" lang="en">Wheel axles</span><span class="zh" lang="zh-Hans">轮轴</span></b><small><span class="fr">QR, traversant, Boost : ce qui passe et l’axe qu’il te faut.</span><span class="en" lang="en">QR, thru-axle, Boost: what fits and the axle you need.</span><span class="zh" lang="zh-Hans">快拆、桶轴、Boost：能否安装及所需轮轴。</span></small></span></a></div></div><div class="app-grp "><button type="button" class="app-gb" data-pop="cadre" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg><span class="app-gl"><span class="fr">Cadre</span><span class="en" lang="en">Frame</span><span class="zh" lang="zh-Hans">车架</span><i>▴</i></span></button><div class="app-pop" id="app-pop-cadre" role="menu"><a data-app href="boitier.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg></span><span class="app-pt"><b><span class="fr">Boîtier de pédalier</span><span class="en" lang="en">Bottom bracket</span><span class="zh" lang="zh-Hans">中轴</span></b><small><span class="fr">Ta boîte, ton axe, le boîtier qui marie les deux.</span><span class="en" lang="en">Your shell, your spindle, the BB that marries them.</span><span class="zh" lang="zh-Hans">中轴壳、曲柄轴与匹配的中轴。</span></small></span></a><a data-app href="direction.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M8 20h8M10 4v16M14 4v16M6.5 7.5h11l-1.5 2h-8zM6.5 16.5h11l-1.5-2h-8z"/></svg></span><span class="app-pt"><b><span class="fr">Jeu de direction</span><span class="en" lang="en">Headset</span><span class="zh" lang="zh-Hans">车头碗组</span></b><small><span class="fr">Ton type, ton code SHIS, les roulements qui vont avec.</span><span class="en" lang="en">Your type, your SHIS code, the matching bearings.</span><span class="zh" lang="zh-Hans">碗组类型、SHIS 代码、对应轴承。</span></small></span></a><a data-app href="potence.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 8.8h8.2c1.6 0 2.4-2.2 4-2.2M4.4 15.2h8.2c1.6 0 2.4 2.2 4 2.2M4.4 8.8a3.2 3.2 0 0 0 0 6.4"/><circle cx="17" cy="12" r="2.7"/><path d="M18.3 6.8a5.4 5.4 0 0 1 0 10.4"/><circle cx="4.4" cy="10.6" r=".75" fill="currentColor" stroke="none"/><circle cx="4.4" cy="13.4" r=".75" fill="currentColor" stroke="none"/></svg></span><span class="app-pt"><b><span class="fr">La potence parfaite</span><span class="en" lang="en">The perfect stem</span><span class="zh" lang="zh-Hans">完美把立</span></b><small><span class="fr">Nouvelle potence : où partent tes mains, au millimètre.</span><span class="en" lang="en">New stem: where your hands end up, to the millimetre.</span><span class="zh" lang="zh-Hans">换把立：手位变化精确到毫米。</span></small></span></a></div></div><div class="app-grp "><button type="button" class="app-gb" data-pop="lab" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></svg><span class="app-gl"><span class="fr">Labo</span><span class="en" lang="en">Lab</span><span class="zh" lang="zh-Hans">实验</span><i>▴</i></span></button><div class="app-pop" id="app-pop-lab" role="menu"><a data-app href="ligne-de-chaine.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><path d="M5 9h14M5 15h14"/></svg></span><span class="app-pt"><b><span class="fr">Ligne de chaîne</span><span class="en" lang="en">Chainline</span><span class="zh" lang="zh-Hans">链线</span></b><small><span class="fr">Fixie ou vitesses : décalage, angle, méthode de mesure.</span><span class="en" lang="en">Fixie or geared: offset, angle, how to measure.</span><span class="zh" lang="zh-Hans">死飞或多速：偏移、角度、测量方法。</span></small></span></a><a data-app href="compatibilite.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18M12.5 14.5l1.8 1.8 3.2-3.6"/></svg></span><span class="app-pt"><b><span class="fr">Compatibilité et chapes</span><span class="en" lang="en">Compatibility and cages</span><span class="zh" lang="zh-Hans">兼容性与导轮笼</span></b><small><span class="fr">Levier ↔ dérailleur, capacité de chape, longueur de chaîne.</span><span class="en" lang="en">Shifter ↔ derailleur, cage capacity, chain length.</span><span class="zh" lang="zh-Hans">指拨 ↔ 拨链器、后拨容量、链条长度。</span></small></span></a><a data-app href="labo-tirages.html" class="app-pi"><span class="app-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></svg></span><span class="app-pt"><b><span class="fr">Labo des tirages</span><span class="en" lang="en">Cable pull lab</span><span class="zh" lang="zh-Hans">拉线实验室</span></b><small><span class="fr">Tirage × ratio = pas : leviers, dérailleurs, adaptateurs.</span><span class="en" lang="en">Pull × ratio = pitch: levers, derailleurs, adapters.</span><span class="zh" lang="zh-Hans">拉线 × 比例 = 间距：指拨、后拨、转换器。</span></small></span></a></div></div></nav><div class="app-scrimpop"></div><div class="app-off">📴 Hors ligne : tout marche quand même</div>
-<script>window.TDC_VER='tdc-atelier-v15';</script><script>
+<script>window.TDC_VER='tdc-atelier-v16';</script><script>
 (function(){
 function sync(){var h=location.hash,c=document.documentElement.classList;c.toggle('l-en',h==='#tdc-en');c.toggle('l-zh',h==='#tdc-zh');try{localStorage.setItem('tdc-lang',h)}catch(e){}}
 try{var s=localStorage.getItem('tdc-lang');if(s){if(!location.hash){history.replaceState(null,'',s)}}}catch(e){}
