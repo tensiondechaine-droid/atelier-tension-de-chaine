@@ -104,6 +104,16 @@
    ]
   },
   {
+   "name": "Tension des rayons",
+   "url": "tension.html",
+   "icons": [
+    {
+     "src": "icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "Jeu de direction",
    "url": "direction.html",
    "icons": [
